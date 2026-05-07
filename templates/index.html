@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>AI猫狗识别系统</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Arial;
+
+            background:linear-gradient(135deg,#667eea,#764ba2);
+
+            height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+        }
+
+        .container{
+
+            width:500px;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+            text-align:center;
+
+            animation:show 0.5s ease;
+        }
+
+        @keyframes show{
+
+            from{
+                transform:translateY(20px);
+                opacity:0;
+            }
+
+            to{
+                transform:translateY(0);
+                opacity:1;
+            }
+        }
+
+        h1{
+
+            margin-bottom:20px;
+
+            color:#333;
+        }
+
+        p{
+
+            color:#666;
+
+            margin-bottom:20px;
+        }
+
+        input[type=file]{
+
+            margin:20px 0;
+        }
+
+        button{
+
+            background:#667eea;
+
+            color:white;
+
+            border:none;
+
+            padding:12px 25px;
+
+            border-radius:10px;
+
+            font-size:16px;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            background:#5a67d8;
+
+            transform:scale(1.05);
+        }
+
+        .result{
+
+            margin-top:25px;
+
+            font-size:24px;
+
+            font-weight:bold;
+
+            color:#333;
+        }
+
+        img{
+
+            width:300px;
+
+            margin-top:20px;
+
+            border-radius:15px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🐱 AI猫狗识别系统 🐶</h1>
+
+    <p>上传图片，AI自动识别是猫还是狗</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="image">
+
+        <br>
+
+        <button type="submit">开始识别</button>
+
+    </form>
+
+    <div class="result">
+
+        {{ result }}
+
+    </div>
+
+    {% if image_path %}
+
+        <img src="{{ image_path }}">
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
